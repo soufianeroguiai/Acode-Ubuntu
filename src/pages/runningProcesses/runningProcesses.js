@@ -268,7 +268,7 @@ export default function RunningProcesses() {
 						<div className="detail-row highlight">
 							<span className="detail-label">Acode Service</span>
 							<span className="detail-value">
-								{proc.managedType} ({proc.alpine ? "Alpine" : "Android"})
+								{proc.managedType} ({proc.alpine ? "Ubuntu" : "Android"})
 							</span>
 						</div>
 					)}

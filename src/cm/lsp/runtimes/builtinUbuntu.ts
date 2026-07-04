@@ -47,7 +47,7 @@ function canUseRealPath(context: LspRuntimeContext): boolean {
 	});
 }
 
-export const builtinAlpineRuntimeProvider: LspRuntimeProvider = {
+export const builtinUbuntuRuntimeProvider: LspRuntimeProvider = {
 	id: BUILTIN_ALPINE_RUNTIME_ID,
 	label: "Built-in Ubuntu",
 	priority: -100,
@@ -151,4 +151,4 @@ export const builtinAlpineRuntimeProvider: LspRuntimeProvider = {
 	},
 };
 
-export default builtinAlpineRuntimeProvider;
+export default builtinUbuntuRuntimeProvider;

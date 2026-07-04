@@ -18,7 +18,7 @@ const Terminal = {
         const [initUbuntu, rmWrapper, initSandbox] = await Promise.all([
             readAsset("init-ubuntu.sh"),
             readAsset("rm-wrapper.sh"),
-            readAsset("init-sandbox.sh"),
+            readAsset("init-ubuntu.sh"),
         ]);
 
         const isFdroid = await Executor.execute("echo $FDROID");
@@ -30,7 +30,7 @@ const Terminal = {
         
 
         await writeText(`${filesDir}/init-ubuntu.sh`, initUbuntu);
-        await writeText(`${filesDir}/init-sandbox.sh`, initSandbox);
+        await writeText(`${filesDir}/init-ubuntu.sh`, initSandbox);
 
         await deleteFile(`${filesDir}/ubuntu/bin/rm`).catch(() => {});
         await writeText(`${filesDir}/ubuntu/bin/rm`, rmWrapper);
@@ -59,7 +59,7 @@ const Terminal = {
                         resolve(success);
                     }
                 }).then(async (uuid) => {
-                    await Executor.write(uuid, `source ${filesDir}/init-sandbox.sh ${installing ? "--installing" : ""} ${failsafeArg}; exit`);
+                    await Executor.write(uuid, `source ${filesDir}/init-ubuntu.sh ${installing ? "--installing" : ""} ${failsafeArg}; exit`);
                 }).catch((error) => {
                     const message = `Failed to start AXS: ${formatError(error)}`;
                     this.lastInstallError = message;
@@ -72,7 +72,7 @@ const Terminal = {
                 //console[type === "stderr" ? "error" : "log"](`[AXS] ${data}`);
                 logger(`${type} ${data}`);
             }).then(async (uuid) => {
-                await Executor.write(uuid, `source ${filesDir}/init-sandbox.sh ${installing ? "--installing" : ""} ${failsafeArg}; exit`);
+                await Executor.write(uuid, `source ${filesDir}/init-ubuntu.sh ${installing ? "--installing" : ""} ${failsafeArg}; exit`);
             });
         }
     },

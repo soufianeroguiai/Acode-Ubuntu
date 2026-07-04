@@ -103,7 +103,7 @@ public class TerminalService extends Service {
             switch (msg.what) {
                 case MSG_START_PROCESS:
                     String cmd = bundle.getString("cmd");
-                    String alpine = bundle.getString("alpine");
+                    String alpine = bundle.getString("ubuntu");
                     clientMessengers.put(id, clientMessenger);
                     startProcess(id, cmd, "true".equals(alpine));
                     break;
@@ -119,9 +119,9 @@ public class TerminalService extends Service {
                     break;
                 case MSG_EXEC:
                     String execCmd = bundle.getString("cmd");
-                    String execAlpine = bundle.getString("alpine");
+                    String execUbuntu = bundle.getString("ubuntu");
                     clientMessengers.put(id, clientMessenger);
-                    exec(id, execCmd, "true".equals(execAlpine));
+                    exec(id, execCmd, "true".equals(execUbuntu));
                     break;
                 case MSG_LIST_PROCESSES:
                     listProcesses(id, clientMessenger);
@@ -158,16 +158,16 @@ public class TerminalService extends Service {
         }
     }
 
-    private void startProcess(String pid, String cmd, boolean useAlpine) {
+    private void startProcess(String pid, String cmd, boolean useUbuntu) {
         threadPool.execute(() -> {
             try {
-                ProcessBuilder builder = processManager.createProcessBuilder(cmd, useAlpine);
+                ProcessBuilder builder = processManager.createProcessBuilder(cmd, useUbuntu);
                 Process process = builder.start();
                 
                 long pidVal = ProcessUtils.getPid(process);
                 processes.put(pid, process);
                 processInputs.put(pid, process.getOutputStream());
-                processDetails.put(pid, new ProcessDetails(cmd, useAlpine, pidVal));
+                processDetails.put(pid, new ProcessDetails(cmd, useUbuntu, pidVal));
                 
                 // Stream stdout
                 threadPool.execute(() -> 
@@ -200,10 +200,10 @@ public class TerminalService extends Service {
         });
     }
 
-    private void exec(String execId, String cmd, boolean useAlpine) {
+    private void exec(String execId, String cmd, boolean useUbuntu) {
         threadPool.execute(() -> {
             try {
-                ProcessManager.ExecResult result = processManager.executeCommand(cmd, useAlpine);
+                ProcessManager.ExecResult result = processManager.executeCommand(cmd, useUbuntu);
                 
                 if (result.isSuccess()) {
                     sendExecResultToClient(execId, true, result.stdout);
